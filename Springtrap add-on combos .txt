@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Animatronic – Add-on Combos Checklist</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; max-width: 800px; margin: auto; }
+    h1 { text-align: center; }
+    .combo { display: flex; align-items: center; margin-bottom: 10px; }
+    .combo img { width: 40px; height: 40px; object-fit: contain; margin: 0 10px; border-radius: 5px; }
+    .combo label { flex-grow: 1; }
+    input[type="checkbox"] { margin-right: 10px; }
+  </style>
+</head>
+<body>
+  <h1>The Animatronic – Add-on Combos</h1>
+  <div id="comboList"></div>
+
+  <script>
+    // Add-on names and image URLs
+    const addons = [
+      { name: "Greasy Paper Plate", image: "images/GreasyPaperPlate.png" },
+      { name: "Help Wanted Ad", image: "images/HelpWantedAd.png" },
+      { name: "Restaurant Menu", image: "images/RestaurantMenu.png" },
+      { name: "Rotten Pizza", image: "images/RottenPizza.png" },
+      { name: "Office Phone", image: "images/OfficePhone.png" },
+      { name: "Party Hat", image: "images/PartyHat.png" },
+      { name: "Ripped Curtain", image: "images/RippedCurtain.png" },
+      { name: "Security Guard's Badge", image: "images/SecurityGuardsBadge.png" },
+      { name: "Streamers", image: "images/Streamers.png" },
+      { name: "Bonnie's Guitar Strings", image: "images/BonniesGuitarStrings.png" },
+      { name: "Chica's Bib", image: "images/ChicasBib.png" },
+      { name: "Foxy's Hook", image: "images/FoxyHook.png" },
+      { name: "Freddy's Hat", image: "images/FreddysHat.png" },
+      { name: "Purple Guy Drawing", image: "images/PurpleGuyDrawing.png" },
+      { name: "Celebrate! Poster", image: "CelebratePoster.png" },
+      { name: "Endo CPU", image: "images/EndoCPU.png" },
+      { name: "Loot Bag", image: "images/LootBag.png" },
+      { name: "Faz-Coin", image: "images/FazCoin.png" },
+      { name: "Access Panel", image: "images/AccessPanel.png" },
+      { name: "Iridescent Remnant", image: "images/IridescentRemnant.png" }
+    ];
+
+    const comboList = document.getElementById("comboList");
+
+    // Generate all unique 2-item combinations
+    const combos = [];
+    for (let i = 0; i < addons.length; i++) {
+      for (let j = i + 1; j < addons.length; j++) {
+        combos.push([addons[i], addons[j]]);
+      }
+    }
+
+    // Render each combo
+    combos.forEach((combo, index) => {
+      const id = `combo-${index}`;
+      const saved = localStorage.getItem(id) === "true";
+
+      const div = document.createElement("div");
+      div.className = "combo";
+
+      div.innerHTML = `
+        <input type="checkbox" id="${id}" ${saved ? "checked" : ""}>
+        <img src="${combo[0].image}" alt="${combo[0].name}" title="${combo[0].name}">
+        <img src="${combo[1].image}" alt="${combo[1].name}" title="${combo[1].name}">
+        <label for="${id}">${combo[0].name} + ${combo[1].name}</label>
+      `;
+
+      comboList.appendChild(div);
+
+      document.getElementById(id).addEventListener("change", (e) => {
+        localStorage.setItem(id, e.target.checked);
+      });
+    });
+  </script>
+</body>
+</html>
